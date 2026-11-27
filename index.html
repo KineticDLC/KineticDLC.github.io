@@ -2,62 +2,317 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kinetic DLC — скачать</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>Dexter Visuals — Enhanced Mono Animation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+  <style>
+    body {
+      background-color: #111317;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { font-size: 20px; margin-bottom: 20px; font-weight: 600; color: #e2e8f0; }
+    .card {
+      background: #181b21; border: 1px solid #282c36; border-radius: 18px;
+      padding: 28px; display: flex; flex-direction: column; align-items: center;
+      width: 350px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .preview-box {
+      width: 260px; height: 260px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background-color: #1c1f26;
+      background-image:
+        linear-gradient(45deg, #252932 25%, transparent 25%),
+        linear-gradient(-45deg, #252932 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #252932 75%),
+        linear-gradient(-45deg, transparent 75%, #252932 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      margin-bottom: 18px;
+    }
+    .preview-box svg { width: 220px; height: 220px; }
+    .toggles { display: flex; gap: 8px; width: 100%; margin-bottom: 16px; }
+    .toggle-btn {
+      flex: 1; background: #222630; color: #94a3b8; border: 1px solid #323746;
+      padding: 8px 6px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+    }
+    .toggle-btn.active { background: #e2e8f0; color: #0f1115; border-color: #ffffff; }
+    .download-btn {
+      background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #1e293b 100%);
+      color: #ffffff; border: 1px solid #475569; padding: 13px 20px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+      width: 100%; text-shadow: 0 1px 4px rgba(0,0,0,0.8); transition: 0.2s;
+    }
+    .download-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .download-btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-png {
+      background: transparent; color: #94a3b8; border: 1px solid #2e3340;
+      padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; width: 100%; margin-top: 8px;
+    }
+    .btn-png:hover { background: #222630; color: #ffffff; }
+    .status { font-size: 12px; color: #94a3b8; margin-top: 10px; min-height: 16px; text-align: center; }
+  </style>
 </head>
 <body>
-  <canvas id="bg"></canvas>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <div class="logo">K<span>⚡</span>NETIC</div>
-      <nav class="links">
-        <a href="#download">Скачать</a>
-        <a href="#versions">Прошлые версии</a>
-      </nav>
+  <h1>Dexter Visuals — Живой перелив</h1>
+
+  <div class="card">
+    <div class="preview-box">
+      <svg id="logoSvg" width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://w3.org">
+        <defs>
+          <linearGradient id="monoGrad" x1="90" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F1F5F9"/>
+            <stop offset="40%" stop-color="#94A3B8"/>
+            <stop offset="72%" stop-color="#1A1D24"/>
+            <stop offset="100%" stop-color="#07080B"/>
+          </linearGradient>
+          <linearGradient id="innerGrad" x1="150" y1="350" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#090A0E"/>
+            <stop offset="50%" stop-color="#64748B"/>
+            <stop offset="100%" stop-color="#F8FAFC"/>
+          </linearGradient>
+          <linearGradient id="rimGrad" x1="420" y1="90" x2="90" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#475569" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#090A0D" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="glintGrad" x1="-300" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="letterClip">
+            <path d="M96 96H268C362 96 424 158 424 248C424 338 362 400 268 400H218L114 224L96 96ZM176 156L254 340H268C326 340 362 302 362 248C362 194 326 156 268 156H176Z"/>
+            <path d="M236 268L284 190H342L272 306L236 268Z"/>
+            <path d="M126 400L164 336L198 400H126Z"/>
+          </clipPath>
+        </defs>
+
+        <g id="hudLayer">
+          <path d="M66 122V68H120" stroke="#94A3B8" stroke-width="4" stroke-opacity="0.6"/>
+          <path d="M446 356V410H392" stroke="#94A3B8" stroke-width="4" stroke-opacity="0.6"/>
+          <circle cx="442" cy="180" r="3.5" fill="#E2E8F0" fill-opacity="0.8"/>
+          <circle cx="442" cy="200" r="3.5" fill="#64748B" fill-opacity="0.7"/>
+          <circle cx="442" cy="220" r="3.5" fill="#0F1117" stroke="#94A3B8" stroke-width="1.5"/>
+        </g>
+
+        <g id="mainLetter">
+          <path d="M96 96H268C362 96 424 158 424 248C424 338 362 400 268 400H218L114 224L96 96ZM176 156L254 340H268C326 340 362 302 362 248C362 194 326 156 268 156H176Z"
+                fill="url(#monoGrad)" stroke="url(#rimGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M236 268L284 190H342L272 306L236 268Z"
+                fill="url(#innerGrad)" stroke="url(#rimGrad)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M126 400L164 336L198 400H126Z"
+                fill="url(#monoGrad)" stroke="url(#rimGrad)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="0" y="0" width="512" height="512" fill="url(#glintGrad)" clip-path="url(#letterClip)"/>
+        </g>
+
+        <g id="textLayer">
+          <text x="256" y="452" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Roboto, sans-serif" font-weight="800" font-size="22" letter-spacing="8">DEXTER</text>
+          <text x="256" y="473" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Roboto, sans-serif" font-weight="600" font-size="10" letter-spacing="10">VISUALS</text>
+        </g>
+      </svg>
     </div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="badge">Клиент для Minecraft 1.21.11</div>
-    <h1 class="hero-title">KINETIC</h1>
-    <div class="typing" id="typing"></div>
-    <div class="hero-btns">
-      <a href="#download" class="btn btn-primary">Скачать</a>
+    <div class="toggles">
+      <button id="btnHud" class="toggle-btn active" onclick="toggleLayer('hudLayer', 'btnHud')">HUD-рамка: ВКЛ</button>
+      <button id="btnText" class="toggle-btn active" onclick="toggleLayer('textLayer', 'btnText')">Текст: ВКЛ</button>
     </div>
-  </section>
 
-  <section class="download" id="download">
-    <h2 class="sec-title">Скачать Kinetic</h2>
-    <div class="dl-card">
-      <div class="dl-version">v1.0.0</div>
-      <div class="dl-info">
-        <div class="dl-name">kinetic-1.0.0.jar</div>
-        <div class="dl-meta">Fabric · 1.21.11 · Java 21</div>
-      </div>
-      <a href="#" class="btn btn-primary" id="dlBtn">Скачать</a>
-    </div>
-  </section>
+    <button id="gifBtn" class="download-btn" onclick="generateGIF()">Скачать GIF (прозрачный фон)</button>
+    <button class="btn-png" onclick="downloadPNG()">Скачать PNG (текущий кадр)</button>
+    <div id="status" class="status"></div>
+  </div>
 
-  <section class="versions" id="versions">
-    <h2 class="sec-title">Прошлые версии</h2>
-    <table class="ver-table">
-      <thead>
-        <tr><th>Версия</th><th>Дата</th><th>Изменения</th><th></th></tr>
-      </thead>
-      <tbody id="versionsBody"></tbody>
-    </table>
-  </section>
+  <script>
+    const monoGrad = document.getElementById('monoGrad');
+    const innerGrad = document.getElementById('innerGrad');
+    const rimGrad = document.getElementById('rimGrad');
+    const glintGrad = document.getElementById('glintGrad');
 
-  <footer class="foot">
-    <div>KINETIC DLC — не является официальным продуктом Mojang.</div>
-  </footer>
+    let phase = 0;
+    let isRecording = false;
 
-  <script src="script.js"></script>
+    function toggleLayer(layerId, btnId) {
+      const layer = document.getElementById(layerId);
+      const btn = document.getElementById(btnId);
+      const isHidden = layer.style.display === 'none';
+      layer.style.display = isHidden ? 'inline' : 'none';
+      btn.classList.toggle('active', isHidden);
+      btn.textContent = btn.textContent.replace(isHidden ? 'ВЫКЛ' : 'ВКЛ', isHidden ? 'ВКЛ' : 'ВЫКЛ');
+    }
+
+    function updateAnimation(angle) {
+      const x1 = 256 + Math.cos(angle) * 200;
+      const y1 = 256 + Math.sin(angle) * 200;
+      const x2 = 256 - Math.cos(angle) * 200;
+      const y2 = 256 - Math.sin(angle) * 200;
+      monoGrad.setAttribute('x1', x1);
+      monoGrad.setAttribute('y1', y1);
+      monoGrad.setAttribute('x2', x2);
+      monoGrad.setAttribute('y2', y2);
+
+      const ix1 = 256 + Math.cos(angle + Math.PI * 0.8) * 160;
+      const iy1 = 256 + Math.sin(angle + Math.PI * 0.8) * 160;
+      const ix2 = 256 - Math.cos(angle + Math.PI * 0.8) * 160;
+      const iy2 = 256 - Math.sin(angle + Math.PI * 0.8) * 160;
+      innerGrad.setAttribute('x1', ix1);
+      innerGrad.setAttribute('y1', iy1);
+      innerGrad.setAttribute('x2', ix2);
+      innerGrad.setAttribute('y2', iy2);
+
+      const rx1 = 256 + Math.cos(-angle) * 210;
+      const ry1 = 256 + Math.sin(-angle) * 210;
+      const rx2 = 256 - Math.cos(-angle) * 210;
+      const ry2 = 256 - Math.sin(-angle) * 210;
+      rimGrad.setAttribute('x1', rx1);
+      rimGrad.setAttribute('y1', ry1);
+      rimGrad.setAttribute('x2', rx2);
+      rimGrad.setAttribute('y2', ry2);
+
+      const t = (angle % (Math.PI * 2)) / (Math.PI * 2);
+      const glintShift = -300 + t * 1100;
+      glintGrad.setAttribute('x1', glintShift);
+      glintGrad.setAttribute('y1', glintShift * 0.3);
+      glintGrad.setAttribute('x2', glintShift + 350);
+      glintGrad.setAttribute('y2', glintShift * 0.3 + 250);
+    }
+
+    function animate() {
+      if (!isRecording) {
+        phase = (phase + 0.012) % (Math.PI * 2);
+        updateAnimation(phase);
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // SVG -> Image с таймаутом и обработкой ошибок
+    function svgToImage(svgEl) {
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svgEl);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const timer = setTimeout(() => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Таймаут загрузки SVG-кадра'));
+        }, 5000);
+        img.onload = () => { clearTimeout(timer); resolve({ img, url }); };
+        img.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); reject(new Error('Не удалось декодировать SVG')); };
+        img.src = url;
+      });
+    }
+
+    async function generateGIF() {
+      const btn = document.getElementById('gifBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      isRecording = true;
+      status.textContent = 'Подготовка рендера GIF...';
+
+      try {
+        if (typeof GIF === 'undefined') {
+          throw new Error('Библиотека GIF.js не загрузилась (проверьте интернет)');
+        }
+
+        const gif = new GIF({
+          workers: 2,
+          quality: 5,
+          width: 512,
+          height: 512,
+          transparent: 0x00FF00,
+          background: '#00FF00'
+        });
+
+        const totalFrames = 80;
+        const svg = document.getElementById('logoSvg');
+
+        for (let i = 0; i < totalFrames; i++) {
+          status.textContent = 'Рендер кадра ' + (i + 1) + ' из ' + totalFrames + '...';
+          const angle = (i / totalFrames) * Math.PI * 2;
+          updateAnimation(angle);
+
+          const { img, url } = await svgToImage(svg);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#00FF00';
+          ctx.fillRect(0, 0, 512, 512);
+          ctx.drawImage(img, 0, 0, 512, 512);
+          gif.addFrame(ctx, { copy: true, delay: 60 });
+
+          URL.revokeObjectURL(url);
+
+          if (i % 5 === 0) await new Promise(r => setTimeout(r, 0));
+        }
+
+        status.textContent = 'Сборка GIF-файла (может занять 10–30 сек)...';
+
+        await new Promise((resolve, reject) => {
+          gif.on('finished', function (blob) {
+            try {
+              const gifUrl = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = gifUrl;
+              link.download = 'dexter-visuals-pro.gif';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              setTimeout(() => URL.revokeObjectURL(gifUrl), 5000);
+              status.textContent = 'Готово! Файл dexter-visuals-pro.gif скачан.';
+              setTimeout(() => { status.textContent = ''; }, 4000);
+              resolve();
+            } catch (e) { reject(e); }
+          });
+          gif.on('error', function (err) { reject(new Error('GIF error: ' + err)); });
+          gif.render();
+        });
+      } catch (e) {
+        console.error(e);
+        status.textContent = 'Ошибка: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        isRecording = false;
+      }
+    }
+
+    async function downloadPNG() {
+      const status = document.getElementById('status');
+      try {
+        const { img, url } = await svgToImage(document.getElementById('logoSvg'));
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = pngUrl;
+        link.download = 'dexter-visuals-pro.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        status.textContent = 'PNG скачан.';
+        setTimeout(() => { status.textContent = ''; }, 3000);
+      } catch (e) {
+        status.textContent = 'Ошибка PNG: ' + e.message;
+      }
+    }
+  </script>
 </body>
 </html>
